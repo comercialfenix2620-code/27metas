@@ -1,6 +1,4 @@
 
-
-
 workflows:
   ios-build:
     name: 27 Metas - iPhone
@@ -38,14 +36,18 @@ workflows:
           CODE_SIGNING_REQUIRED=NO \
           CODE_SIGN_IDENTITY="" build
 
-      - name: Gerar arquivo IPA
+      - name: Gerar e exportar arquivo IPA
         script: |
-          mkdir -p Payload
+          set -e
+          cd "$CM_BUILD_DIR"
+          mkdir -p Payload out "$CM_EXPORT_DIR"
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -qry 27Metas.ipa Payload
+          zip -qry out/27Metas.ipa Payload
+          unzip -tq out/27Metas.ipa
+          zip -j out/27Metas-download.zip out/27Metas.ipa
+          cp out/27Metas.ipa "$CM_EXPORT_DIR/"
+          ls -lh out/
 
     artifacts:
-      - 27Metas.ipa
-
-    artifacts:
-      - build/Build/Products/Debug-iphonesimulator/*.app
+      - $CM_BUILD_DIR/out/*.ipa
+      - $CM_BUILD_DIR/out/*.zip
