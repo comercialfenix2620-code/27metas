@@ -1,4 +1,5 @@
 
+
 workflows:
   ios-build:
     name: 27 Metas - iOS
@@ -12,10 +13,12 @@ workflows:
     scripts:
       - name: Instalar dependencias
         script: |
+          npm pkg set 'devDependencies.esbuild=^0.28.0'
           npm install --package-lock=false @capacitor/core@8 @capacitor/cli@8 @capacitor/ios@8
 
       - name: Compilar aplicativo web
-        script: npm run build
+        script: |
+          npm run build
 
       - name: Configurar iOS
         script: |
